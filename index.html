@@ -603,6 +603,8 @@ function quiz(key) {
     hideDialog();
     const q = getQ()[key], isChoice = q.type === 'choice';
     const ch = (q.choices || []).map((c, i) => ({ c, i })).filter(o => o.c && String(o.c).trim());
+    // 보기 순서를 매번 섞는다 (채점은 원래 번호 o.i 기준이라 정답 판정은 그대로)
+    for (let j = ch.length - 1; j > 0; j--) { const r = Math.floor(Math.random() * (j + 1)); [ch[j], ch[r]] = [ch[r], ch[j]]; }
     const html = `<div class="panel win quiz">
       <div class="qplace">${esc(PLACE_SHORT[key])}</div>
       <div class="qtext">${fracHTML(q.q).replace(/\n/g, '<br>')}</div>
